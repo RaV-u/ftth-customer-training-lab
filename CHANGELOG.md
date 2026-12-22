@@ -5,6 +5,7 @@
 - Added 43 source-linked customer-request exercises, including the 42 call exercises from PDF pages 110–130 and Change ONT Location from Q157 on page 93.
 - Added subject filters, record-first decisions, feedback, PDF page shortcuts and local progress.
 - Added Unified Home → ADF complaint search and Reset, two visually verified BSS Tree classification outputs, and BSS Billing Account List, Balance Info and Recharge Log.
+- Added read-only Customer 360 practice panels for point history, recharge, renewal and stability.
 - Separated the newer guide and video coverage from earlier source inventories in Source Coverage Dashboard.
 
 ## First standalone Training Lab

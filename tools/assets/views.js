@@ -116,10 +116,40 @@ window.FtthViews = (() => {
     return show("Subscriber Search", form("customers", fields(input("Customer ID / Service / Account / ONT Serial", "query", query, 'maxlength="32" autocomplete="off"')) + actions(submit("Search"), create("Mock Customer", "new-customer"))) + customerRows(items));
   }
 
+  const profilePracticeTabs = ["Loyalty", "Recharge", "Renewal", "ASSIA Stability"];
+
+  function profilePractice(group, customer, ctx) {
+    const payments = S.data.payments.filter(item => item.customer === customer.id);
+    if (group === "Loyalty") {
+      if (!ctx.pointsHistory) {
+        return facts([["Loyalty points", customer.id === "LAB-001" ? "110 · demo" : "—"]]) +
+          actions(action("Point History", 'data-points-history="Accumulation"'));
+      }
+      const changes = ctx.pointsHistory === "Accumulation" ? [["LAB-LP-01", "Renewal reward", "120"]] :
+        [["LAB-LP-02", "Redeemed reward", "10"]];
+      return "<h3>Point History</h3>" + tabBar(["Accumulation", "Redemption"], ctx.pointsHistory, "points-history") +
+        table(["Reference", "Description", "Points"], customer.id === "LAB-001" ? changes : []);
+    }
+    if (group === "Recharge") {
+      const posted = payments.filter(item => item.status === "Posted");
+      return facts([["Preferred Channel", posted.length === 1 ? posted[0].channel : "—"]]) +
+        table(["Reference", "Real value", "Total amount", "Channel name"], posted.map(item =>
+          [text(item.id), text(item.amount + " EGP"), text(item.amount + " EGP"), text(item.channel)]));
+    }
+    if (group === "Renewal") {
+      const cycles = customer.id === "LAB-001" ? [["Previous training cycle", "On time"], ["Current training cycle", "Early"]] : [];
+      return facts([["Next renewal", customer.renewal]]) +
+        table(["Renewal cycle", "Subscriber behavior"], cycles);
+    }
+    const samples = customer.id === "LAB-001" ? [["Previous", "97%"], ["Current", "92%"]] : [];
+    return facts([["Stability Ratio", samples.length ? samples.at(-1)[1] + " · demo" : "Unavailable"]]) +
+      table(["Training window", "Stability Ratio"], samples);
+  }
+
   function customerProfile(ctx) {
     const c = S.active();
     const group = ctx.customerTab || "Overview";
-    const tabs = ["Overview", "Subscriber Information", "Account Information", "Port Status", "Consumption", "Top Applications", ...Object.keys(model.customerRecordTabs)];
+    const tabs = ["Overview", "Subscriber Information", "Account Information", "Port Status", "Consumption", "Top Applications", ...profilePracticeTabs, ...Object.keys(model.customerRecordTabs)];
     const sections = {
       Overview: [["Main Plan", c.plan], ["Configured Speed", c.configured + " Mbps"], ["Attainable Speed", c.attainable + " Mbps"], ["Operational Speed", c.speed + " Mbps"], ["Remaining Quota", c.quota + " GB"], ["Renewal Date", c.renewal]],
       "Subscriber Information": [["Customer ID", c.id], ["Customer Name", c.name], ["Service Number", c.number], ["Customer Segment", c.segment], ["Service", c.service], ["Technology", c.tech]],
@@ -129,6 +159,7 @@ window.FtthViews = (() => {
       "Top Applications": [["Streaming", c.quota > 0 ? "52% · mock" : "—"], ["Web", c.quota > 0 ? "31% · mock" : "—"], ["Other", c.quota > 0 ? "17% · mock" : "—"]]
     };
     let body = sections[group] ? facts(sections[group]) : "";
+    if (profilePracticeTabs.includes(group)) body = profilePractice(group, c, ctx);
     if (["OM", "BSS Order"].includes(group)) {
       body = table(["Order ID", "Service", "Current Activity", "Status"], S.data.orders.filter(item => item.customer === c.id).map(item =>
         [`<button class="text-link" type="button" data-order="${text(item.id)}">${text(item.id)}</button>`,
@@ -146,7 +177,7 @@ window.FtthViews = (() => {
           text(item.type), badge(item.status, tone(item.status))]));
     }
     if (group === "Consumption") body += actions(action("Check Details", "data-usage-details"));
-    const source = model.customerRecordTabs[group] || (group === "Consumption" ? "usage" : "cst");
+    const source = profilePracticeTabs.includes(group) ? "fieldProfilePractice" : model.customerRecordTabs[group] || (group === "Consumption" ? "usage" : "cst");
     return split(show(text(c.name), `<div class="label-row">${badge(c.status, tone(c.status))}${badge(c.tech)}${badge(c.service)}</div>${tabBar(tabs, group, "customer-tab")}${body}${ref(source)}`,
       "profile-surface"), stack(show("Actions", actions(quiet("CST360", "cst"), quiet("BSS", "bss"), quiet("ASSIA", "assia"), quiet("HDM", "hdm"), quiet("OM Tool", "om"))),
       show("Customer Records", actions(quiet("Service Request", "sr"), quiet("Trouble Ticket", "tts"), quiet("Billing", "billing")))));
@@ -460,7 +491,7 @@ window.FtthViews = (() => {
               .map(link => action(link.name, `data-local-asset="${text(link.id)}"`)).join("")];
       });
     });
-    return show("Screen Registry", p("عمود Workbench بيعرض الوجهة داخل المحاكي. وجهة النظام الأصلي تحتاج دليل مستقل على الانتقال نفسه.") +
+    return show("Screen Registry", p("الوجهات هنا تخص المحاكي. راجع تقرير الأدلة الخاص لتتبّع الوجهات الأصلية والشروط.") +
       form("registry", fields(select("System", "system", systems, filter.system),
         select("Destination", "target", ["All", "Mapped in Workbench", "Unresolved"], filter.target),
         select("Original evidence", "original", ["All", "Confirmed", "Control observed", "Indexed reference", "Unverified", "Workbench-only", "Reference row"], filter.original),

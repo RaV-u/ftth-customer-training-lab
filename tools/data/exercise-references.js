@@ -400,6 +400,12 @@ window.FtthSources = {
 };
 
 Object.assign(window.FtthSources, {
+  fieldProfilePractice: {
+    title: "Customer profile practice",
+    day: "Guide",
+    confidence: "تمرين تدريبي",
+    note: "سجل قراءة تجريبي لملف العميل. تفاصيل الأدلة متاحة في تقرير المراجعة الخاص."
+  },
   fieldBssTree: {
     title: "Classification practice",
     day: "Guide",
@@ -431,3 +437,446 @@ Object.assign(window.FtthSources, {
     note: "جرّب البحث وإعادة ضبط الحقول باستخدام رقم المكالمة الوهمي."
   }
 });
+
+window.FtthCatalog = [
+  [
+    "01",
+    "Induction / Soft Skills"
+  ],
+  [
+    "02",
+    "Network Fundamentals"
+  ],
+  [
+    "03",
+    "Fixed Voice Part 1"
+  ],
+  [
+    "04",
+    "Fixed Voice Part 2"
+  ],
+  [
+    "05",
+    "New Subscription"
+  ],
+  [
+    "06",
+    "Customer Requests"
+  ],
+  [
+    "07",
+    "Billing"
+  ],
+  [
+    "08",
+    "Tools"
+  ],
+  [
+    "09",
+    "Logical Instability & Slowness"
+  ],
+  [
+    "10",
+    "FTTH Installation"
+  ],
+  [
+    "11",
+    "FTTH Tools"
+  ],
+  [
+    "12",
+    "FTTH Physical Cases"
+  ],
+  [
+    "13",
+    "FTTH Logical Cases"
+  ],
+  [
+    "14",
+    "FTTH Requests"
+  ],
+  [
+    "15",
+    "Tech-Concession"
+  ]
+];
+
+window.FtthWiki = {
+  "Landline": {
+    "source": "wikiLandline",
+    "groups": [
+      [
+        "New Subscription process",
+        [
+          [
+            "New Registration",
+            "subscription"
+          ],
+          [
+            "Required Papers",
+            null
+          ],
+          [
+            "Subscription methods",
+            null
+          ],
+          [
+            "Check Availability",
+            "subscription"
+          ],
+          [
+            "FV Form",
+            null
+          ],
+          [
+            "Contracting Notification",
+            null
+          ]
+        ]
+      ],
+      [
+        "Requests",
+        [
+          [
+            "Change Line Category",
+            null
+          ],
+          [
+            "Change Offering",
+            "requests"
+          ],
+          [
+            "Modify Mobile Number",
+            "requests"
+          ],
+          [
+            "Cancellation",
+            "requests"
+          ],
+          [
+            "Barring",
+            null
+          ],
+          [
+            "Suspension",
+            null
+          ],
+          [
+            "Change Phone Number",
+            "requests"
+          ],
+          [
+            "Change Location",
+            "requests"
+          ],
+          [
+            "Change Ownership",
+            "requests"
+          ],
+          [
+            "Usage Details",
+            "customer"
+          ]
+        ]
+      ],
+      [
+        "Billing",
+        [
+          [
+            "Payment Methods",
+            "billing"
+          ],
+          [
+            "Cash Payment Max Limit",
+            "billing"
+          ],
+          [
+            "Detailed Bills",
+            "billing"
+          ],
+          [
+            "Billing Adjustment",
+            null
+          ]
+        ]
+      ],
+      [
+        "Tools",
+        [
+          [
+            "OSS (One stop shop)",
+            null
+          ],
+          [
+            "OM System",
+            "om"
+          ],
+          [
+            "BSS",
+            "bss"
+          ],
+          [
+            "ADF",
+            "other"
+          ]
+        ]
+      ]
+    ]
+  },
+  "Non-Technical": {
+    "source": "wikiSales",
+    "groups": [
+      [
+        "Billing",
+        [
+          [
+            "Payment Methods",
+            "billing"
+          ],
+          [
+            "Payment Follow up",
+            "billing"
+          ],
+          [
+            "Billing Inquiry",
+            "billing"
+          ]
+        ]
+      ],
+      [
+        "Requests",
+        [
+          [
+            "Concession",
+            null
+          ],
+          [
+            "Change speed Request",
+            "requests"
+          ],
+          [
+            "Cancellation",
+            "requests"
+          ],
+          [
+            "Change phone number (CRM)",
+            "requests"
+          ],
+          [
+            "Change Data",
+            "requests"
+          ],
+          [
+            "Suspension",
+            null
+          ],
+          [
+            "Reactivation",
+            null
+          ]
+        ]
+      ]
+    ]
+  },
+  "Technical": {
+    "source": "wikiTech",
+    "groups": [
+      [
+        "Cases",
+        [
+          [
+            "Physical Cases",
+            "physical"
+          ],
+          [
+            "Logical Cases",
+            "logical"
+          ],
+          [
+            "System Handling",
+            null
+          ],
+          [
+            "Visits",
+            null
+          ],
+          [
+            "Outages",
+            null
+          ],
+          [
+            "Unsupported Services",
+            null
+          ]
+        ]
+      ],
+      [
+        "Business Process",
+        [
+          [
+            "General Information",
+            null
+          ],
+          [
+            "System Process",
+            null
+          ],
+          [
+            "Follow up & Call back Process",
+            null
+          ],
+          [
+            "General Process",
+            null
+          ],
+          [
+            "Troubleshooting Process",
+            "logical"
+          ],
+          [
+            "Verification Rules",
+            null
+          ],
+          [
+            "Gaming Process for FL & Digital Teams",
+            null
+          ]
+        ]
+      ],
+      [
+        "Service/Products",
+        [
+          [
+            "WiFi Calling Service",
+            null
+          ],
+          [
+            "WE Services",
+            null
+          ],
+          [
+            "VAS",
+            null
+          ],
+          [
+            "Family Service",
+            null
+          ]
+        ]
+      ]
+    ]
+  },
+  "FTTH": {
+    "source": "wikiFtth",
+    "groups": [
+      [
+        "Technical",
+        [
+          [
+            "Physical Cases",
+            "physical"
+          ],
+          [
+            "Logical Cases",
+            "logical"
+          ]
+        ]
+      ],
+      [
+        "Non Technical · Sales New",
+        [
+          [
+            "New Subscription",
+            "subscription"
+          ],
+          [
+            "ONT Required Papers",
+            null
+          ],
+          [
+            "ONT Delivery",
+            null
+          ]
+        ]
+      ],
+      [
+        "Non Technical · Requests",
+        [
+          [
+            "Concession",
+            null
+          ],
+          [
+            "Change phone number",
+            "requests"
+          ],
+          [
+            "Cancellation Request",
+            "requests"
+          ],
+          [
+            "Forced Cancellation",
+            null
+          ]
+        ]
+      ],
+      [
+        "Installation",
+        [
+          [
+            "Order Follow-up",
+            "om"
+          ]
+        ]
+      ],
+      [
+        "WIKI Guide",
+        [
+          [
+            "WIKI FTTH Simulator",
+            null
+          ]
+        ]
+      ]
+    ]
+  }
+};
+
+window.FtthConflicts = [
+  {
+    "id": "R1",
+    "title": "Change Location بين المحافظات",
+    "source": "location",
+    "result": "مراجعة مطلوبة",
+    "a": "مدوّن في تقرير المصادر الخاص.",
+    "b": "مدوّن في تقرير المصادر الخاص.",
+    "effect": "اختَر الإجراء فقط عند توافر البيانات اللازمة في سجل التدريب."
+  },
+  {
+    "id": "R2",
+    "title": "قنوات Retention Offer",
+    "source": "retention",
+    "result": "مراجعة مطلوبة",
+    "a": "مدوّن في تقرير المصادر الخاص.",
+    "b": "مدوّن في تقرير المصادر الخاص.",
+    "effect": "اختَر الإجراء فقط عند توافر البيانات اللازمة في سجل التدريب."
+  },
+  {
+    "id": "R3",
+    "title": "الحد الأعلى لـ RX",
+    "source": "attenuation",
+    "result": "مراجعة مطلوبة",
+    "a": "مدوّن في تقرير المصادر الخاص.",
+    "b": "مدوّن في تقرير المصادر الخاص.",
+    "effect": "اختَر الإجراء فقط عند توافر البيانات اللازمة في سجل التدريب."
+  },
+  {
+    "id": "G1",
+    "title": "FBB Usage · Page 20",
+    "source": "usage",
+    "result": "مراجعة مطلوبة",
+    "a": "مدوّن في تقرير المصادر الخاص.",
+    "b": "مدوّن في تقرير المصادر الخاص.",
+    "effect": "اختَر الإجراء فقط عند توافر البيانات اللازمة في سجل التدريب."
+  }
+];

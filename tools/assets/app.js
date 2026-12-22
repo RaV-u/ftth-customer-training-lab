@@ -636,7 +636,12 @@
     close,
     openCustomer() { go("customer"); },
     selectCustomer,
-    customerTab(value) { ctx.customerTab = value; render(); },
+    customerTab(value) { ctx.customerTab = value; ctx.pointsHistory = null; render(); },
+    pointsHistory(value) {
+      if (!["Accumulation", "Redemption"].includes(value)) return;
+      ctx.pointsHistory = value;
+      render();
+    },
     usageDetails() {
       const customer = active();
       modal("Usage details", V.facts([["Customer", customer.id], ["Remaining quota", customer.quota + " GB"],
