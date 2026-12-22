@@ -1,5 +1,9 @@
 # QA · FTTH Customer Training Lab
 
+The continuation suite also covers all 43 guide requests, a rejected decision, persistence after refresh, topic and text filters, the PDF page shortcut, Unified Home to ADF search and Reset, the two BSS Tree SR Details results and the Billing account and recharge tabs. See [GitHub Actions](https://github.com/RaV-u/ftth-customer-training-lab/actions) for the specific commit result and Windows artifacts.
+
+## Initial release baseline
+
 | Surface | Result | Scope |
 |---|---|---|
 | Chromium 158 via local HTTP | Passed | 16 hands-on calls, 25 decision scenarios, result scoring and persistence after reload |

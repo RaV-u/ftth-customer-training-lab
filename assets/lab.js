@@ -11,7 +11,10 @@ function show(key, updateHash = true) {
   for (const name of Object.keys(menus)) $(name).hidden = name !== key;
   $('nav').innerHTML = Object.entries(menus).map(([name, label]) =>
     `<button class="${name === key ? 'on' : ''}" aria-current="${name === key ? 'page' : 'false'}" onclick="show('${name}')">${label}</button>`).join('');
-  if (key === 'calls') jobs();
+  if (key === 'calls') {
+    jobs();
+    window.dispatchEvent(new Event('ftth-requests-opened'));
+  }
   if (key === 'desk' && !$('sim').getAttribute('src')) $('sim').src = './tools/index.html#home';
   if (updateHash && location.hash !== '#' + key) history.pushState(null, '', '#' + key);
   if (openedView !== key) scrollTo(0, 0);
@@ -21,7 +24,18 @@ function desk(route) {
   if (route !== undefined) $('sim').src = './tools/index.html#' + route;
   show('desk');
 }
-window.addEventListener('popstate', () => show(location.hash.slice(1), false));
+function openLocation() {
+  const route = location.hash.slice(1);
+  if (route === 'lab/adf') {
+    if (f.end) start(0, {});
+    show('lab', false);
+    tab(6);
+    return;
+  }
+  show(route || 'calls', false);
+}
+window.addEventListener('popstate', openLocation);
+window.addEventListener('hashchange', openLocation);
 let selectedPdf = '';
 $('pdf-source').addEventListener('change', event => {
   if (selectedPdf) URL.revokeObjectURL(selectedPdf);
@@ -69,6 +83,12 @@ function mark(x){f[x]=true;tab(cur)}
 const facts=o=>'<div class="facts">'+Object.entries(o).map(([a,b])=>'<div><small>'+a+'</small><b dir="auto">'+Esc(b)+'</b></div>').join('')+'</div>',go=(a,x)=>btn(a,"mark('"+x+"')",f[x]?'on':''),field=(a,n)=>'<label>'+a+'<input autocomplete="off" id="'+n+'" value="'+Esc(v[n]||'')+'" oninput="v[this.id]=this.value.trim();storeDraft()"></label>',select=(a,n,obj)=>'<label>'+a+'<select id="'+n+'" onchange="v[this.id]=this.value;storeDraft()"><option value="">— اختار —</option>'+Object.entries(obj).map(([x,y])=>'<option value="'+x+'" '+(v[n]==x?'selected':'')+'>'+y+'</option>').join('')+'</select></label>',msg=t=>'<div class="message">'+t+'</div>',check=(n,t)=>'<label><input type="checkbox" id="'+n+'" '+(v[n]?'checked':'')+' onchange="v[this.id]=this.checked;storeDraft()"> '+t+'</label>'
 function error(t){errors++;$('result').innerHTML='<div class="message err">'+t+'</div>';$('result').scrollIntoView({block:'nearest'})}
 function valid(stop){let a=req.slice(0,req.indexOf(stop)).find(x=>!f[x]);if(a){error('ناقصك خطوة • '+tips[a]);return false}return true}
+function resetAdfSearch() {
+  for (const key of ["city", "tel", "side", "tc", "follow", "mobile", "alt", "nt"]) delete v[key];
+  delete f.lookup;
+  delete f.form;
+  tab(6);
+}
 function render(){let s='<h2>'+tabs[cur]+'</h2>',active=is('bill')?'Suspended':'Active'
 if(f.end){$('ops').innerHTML='<span class="pill">✓ اكتملت المكالمة</span><h2>'+actions[answer]+'</h2>'+msg(cases[idx][2])+facts({'Reference':number||'Follow-up only','محاولات التصحيح':errors})+(notes?help('نص المتابعة',Esc(notes)):'')+btn('المكالمة التالية','start('+(idx+1)%cases.length+')','primary')+' '+btn('كل الطلبات',"show('calls')");return}
 switch(cur){
@@ -103,7 +123,7 @@ if(f.gen)s+='<textarea readonly dir="ltr" id="update">'+Esc(notes)+'</textarea>'
 if(f.lookup&&is('scope')&&!f.save)s+=msg('محاكاة فرع الملاحظات الميدانية فقط. راجع ص ٧١ في الدليل الأصلي، وتأكد من الويكي قبل اختيار مسار واحد.')+go('Broadband','broad')+(f.broad?check('wiki','تأكدت في السيناريو من مسار SLS وعدم وجود تذكرة مكررة')+btn('Create SLS Ticket','sls()','primary'):'')}
 else s+='<p>راجع الفحوص وحدد الإجراء من تبويب قرار المكالمة.</p>'
 break
-case 6:s+='<div class="ltr"><div class="row2">'+field('City Code','city')+field('Tel No','tel')+'</div>'+btn('Search',"v.city==='02'&&v.tel===line?mark('lookup'):error('راجع الكود 02 ورقم الخط المحلي أعلى الصفحة')",'primary')+'</div>'
+case 6:s+='<div class="ltr"><div class="row2">'+field('City Code','city')+field('Tel No','tel')+'</div>'+btn('Search',"v.city==='02'&&v.tel===line?mark('lookup'):error('راجع الكود 02 ورقم الخط المحلي أعلى الصفحة')",'primary')+(!f.save?' '+btn('Reset','resetAdfSearch()'):'')+'</div>'
 if(f.lookup){s+=msg(is('open')?'Open • ADF-2051 • Data & Voice Down':is('scope')?'Not in Scope • No technical or commercial data. راجع مسار الاستثناء في Ticket Maker.':'No open complaint')
 if(op&&!is('scope')&&!f.save)s+=go(is('open')?'Update Complain':'Create Complain','form')
 if(f.form&&!f.save)s+='<div class="ltr">'+(is('open')?'':field('Complain Side Code','side')+select('Complain Type Code','tc',{51:'51 • Data & Voice Down',52:'52 • High Attenuation',55:'55 • WCAP'})+field('Follow Up No','follow')+field('Mobile No','mobile')+field('Secondary Tel No','alt'))+'<label>Notes<textarea id="nt" oninput="v.nt=this.value.trim();storeDraft()">'+Esc(v.nt||'')+'</textarea></label>'+btn('إدراج آخر تحديث',"v.nt=notes;tab(6)")+' '+btn('Save','saveADF()','primary')+'</div>'}
@@ -140,4 +160,4 @@ scores[k]=true;try{localStorage.setItem('ftth-scores-v3',JSON.stringify(scores))
 let resume;
 try { resume = JSON.parse(localStorage.getItem(stateKey)); } catch {}
 start(cases[resume?.idx] ? resume.idx : 0, resume || {});
-show(location.hash.slice(1) || 'calls', false);
+openLocation();

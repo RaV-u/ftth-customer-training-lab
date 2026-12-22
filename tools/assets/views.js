@@ -12,7 +12,7 @@ window.FtthViews = (() => {
   })[char]);
   const nav = [
     ["Workspace", [["home", "Overview", "⌂"], ["customers", "Customer Lookup", "⌕"], ["customer", "Customer 360", "◉"], ["workbench", "My Workbench", "▦"]]],
-    ["Systems", [["cst", "CST360", "⌁"], ["bss", "BSS", "▤"], ["tts", "TTS", "▧"], ["om", "OM Tool", "▱"], ["assia", "ASSIA", "∿"], ["hdm", "HDM", "▣"]]],
+    ["Systems", [["cst", "CST360", "⌁"], ["bss", "BSS", "▤"], ["bss-tree", "BSS Tree", "↳"], ["unified-home", "Unified Home", "⌂"], ["tts", "TTS", "▧"], ["om", "OM Tool", "▱"], ["assia", "ASSIA", "∿"], ["hdm", "HDM", "▣"]]],
     ["Operations", [["subscription", "New Subscription", "+"], ["requests", "Customer Requests", "↔"], ["billing", "Billing & Payments", "▥"], ["physical", "Physical Cases", "△"], ["logical", "Logical Cases", "◇"], ["other", "Other Systems", "⊞"]]],
     ["Study", [["training", "Training Mode", "▶"], ["wiki", "Wiki Guide", "▤"], ["sources", "Source Library", "□"], ["conflicts", "Source Conflicts", "≋"], ["registry", "Screen Registry", "▤"], ["coverage", "Source Coverage Dashboard", "◫"]]]
   ];
@@ -309,15 +309,47 @@ window.FtthViews = (() => {
       show("Request Review", result(ctx, "الطلب التجريبي بيعرض الفرع المناسب أو نقطة المراجعة المطلوبة.")));
   }
 
+  const fieldTreeIssues = ["Data and voice down", "Wrong card and port"];
+
+  function fieldBssTree(ctx) {
+    const issue = ctx.fieldTreeIssue;
+    return split(show("BSS Tree", actions(action("ADF Action TT", 'data-field-tree-open')) +
+      (ctx.fieldTreeOpen ? actions(...fieldTreeIssues.map(label => action(label, `data-field-tree-issue="${text(label)}"`))) +
+        note("High Attenuation وChange ONT Location ظهروا ضمن الاختيارات. نتيجة تفعيلهم تحتاج لقطة أوضح.") : "") +
+      ref("fieldBssTree")),
+      show("SR Details", issue ? facts([["SR Copy", "Technical issue → FTTH → " + issue],
+        ["Interaction", "problem - non om problems"]]) : p("اختار فرع ظاهر في التسجيل عشان تشوف نتيجة التصنيف.")));
+  }
+
+  function unifiedHome() {
+    return show("Unified Home", actions('<a class="button primary" href="../index.html#lab/adf" target="_top">Trouble Ticket</a>') +
+      note("Line Card ظاهر في التسجيل. وجهته بعد الضغط ما اتأكدتش من المقطع.") + ref("fieldUnifiedHome"));
+  }
+
   function billing(ctx) {
     const c = S.active();
     const tab = ctx.billingTab || "Payment Query";
-    const tabs = tabBar(["Payment Query", "Free Resource"], tab, "billing-tab");
+    const tabs = tabBar(["Payment Query", "Account List", "Balance Info", "Free Resource", "Recharge Log"], tab, "billing-tab");
+    if (tab === "Account List") {
+      return show("Account List", tabs + table(["Account Code", "Payment Mode", "Billing Category", "Status"], [[
+        action(c.account, 'data-billing-tab="Balance Info"'), "Cash", "Prepaid", badge(c.status, tone(c.status))
+      ]]) + ref("fieldBillingAccount"));
+    }
+    if (tab === "Balance Info") {
+      return show("Balance Info", tabs + facts([["Account Number", c.account], ["Status", c.status],
+        ["Remaining Quota", c.quota + " GB"]]) + ref("fieldBillingResources"));
+    }
+    if (tab === "Recharge Log") {
+      return show("Recharge Log", tabs +
+        table(["Reference", "Channel", "Amount", "Recharge Result"], S.data.payments.filter(item => item.customer === c.id)
+          .map(item => [text(item.id), text(item.channel), text(item.amount + " EGP"), badge(item.status, tone(item.status))])) +
+        actions(action("Payment Query", 'data-billing-tab="Payment Query"')) + ref("fieldBillingResources"));
+    }
     if (tab === "Free Resource") {
       const rows = c.service === "FBB" ? [[text(c.plan + " · LAB"), "GB", text(c.quota.toFixed(1)),
         text(c.renewal), badge(c.status, tone(c.status))]] : [];
       return stack(show("Billing", tabs + p("اقرأ الحصة المتبقية لدورة التدريب على الحساب المحدد.") +
-        table(["Free Resource Name", "Unit", "Remaining Amount", "Expiry", "Status"], rows)));
+        table(["Free Resource Name", "Unit", "Remaining Amount", "Expiry", "Status"], rows) + ref("fieldBillingResources")));
     }
     return split(stack(show("Payment Query", tabs + form("payment", fields(input("Payment Reference", "reference", ctx.paymentReference || "", 'placeholder="PAY-004" required maxlength="20"'),
       select("Channel", "channel", ["Electronic", "Cash"], ctx.paymentChannel)) + actions(submit("Search payment"))) + ref("billing")),
@@ -444,7 +476,14 @@ window.FtthViews = (() => {
     const duration = seconds => [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, Math.floor(seconds) % 60]
       .map(part => String(part).padStart(2, "0")).join(":");
     const format = value => new Intl.NumberFormat("en-US").format(value);
-    return stack(show("Audit Summary", facts([
+    return stack(show("Field Guide continuation", facts([
+      ["Pages indexed in the attached guide", "140"],
+      ["Guide pages visually checked (cumulative)", "47"],
+      ["New timestamped frames inspected", "26"],
+      ["Audio recordings processed automatically", "8"],
+      ["Customer request exercises linked to PDF pages", "43"]
+    ]) + note("المراجعة البصرية تغطي ص 1–11 و93 و99–103 و110–139. التسجيلات الصوتية عولجت آليًا ولم تُستخدم وحدها لإثبات وجهة. الأرقام التالية تخص الجرد الأقدم.")),
+      show("Audit Summary", facts([
       ["Historically indexed PDFs", format(audit.pdf.indexed)],
       ["Known indexed pages (lower bound)", format(audit.pdf.knownPages)],
       ["PDFs without confirmed page totals", format(audit.pdf.unknownPageTotals)],
@@ -609,7 +648,7 @@ window.FtthViews = (() => {
       show("Orders", table(["Order", "Status"], orders.map(item => [`<button class="text-link" data-order="${item.id}" type="button">${item.id}</button>`, badge(item.status, tone(item.status))]))));
   }
 
-  const pages = { home, customers, customer: customerProfile, cst, bss, workbench, sr, tts, om, assia, hdm,
+  const pages = { home, customers, customer: customerProfile, cst, bss, "bss-tree": fieldBssTree, "unified-home": unifiedHome, workbench, sr, tts, om, assia, hdm,
     subscription, requests, billing, physical, logical, other, adf, serial, outage, training, case: lesson, wiki, sources: library, registry: screenRegistry, coverage: sourceCoverage, conflicts, search };
 
   function page(route, ctx) {
@@ -617,6 +656,6 @@ window.FtthViews = (() => {
       + pages[route](ctx) + (route === "sources" ? "" : localBindings(window.FtthLocalSources?.entries() || [], route));
   }
 
-  return { labels, pages, navigation, page, text, badge, tone, p, fields, form, select, input, textarea, actions, action, submit, facts, ref, note, quiet, jump, table, customerRows };
+  return { labels, pages, navigation, page, fieldTreeIssues, text, badge, tone, p, fields, form, select, input, textarea, actions, action, submit, facts, ref, note, quiet, jump, table, customerRows };
 })();
 

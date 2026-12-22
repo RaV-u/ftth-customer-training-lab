@@ -1,12 +1,21 @@
 <!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FTTH • معمل تدريب طلبات العملاء</title>
 <script defer src="assets/lessons.js"></script>
 <script defer src="assets/lab.js"></script>
+<script defer src="assets/request-cases.js"></script>
+<script defer src="assets/requests.js"></script>
 <link rel="stylesheet" href="assets/lab.css">
-<body>
+<body data-release="field-guide-requests-2">
 <header><b dir=ltr><i>◈</i> FTTH <span style="font-weight:400">Training Lab</span></b><nav id="nav"></nav><span class="pill">محاكاة محلية • بيانات وهمية</span></header>
 <section id="lab"><main><div class="hero"><div><i id="num"></i><h1 id="brief"></h1><p id="identity"></p></div><button onclick="show('calls')">تغيير المكالمة ←</button></div><div class="split"><aside class="panel"><div class="flex"><b>خطوات المكالمة</b><small id="count"></small></div><div class="bar"><div id="bar"></div></div><div id="steps"></div><details><summary>مساعدة في الخطوة الجاية</summary><p id="tip"></p></details><button onclick="start(idx)">إعادة المحاولة</button></aside><div><div id="tabs" class="tabs"></div><div class="panel" id="ops"></div><div role="status" id="result"></div><small>استخدم البيانات التدريبية فقط. سجل المكالمة منفصل عن عملاء مساحة الأدوات الحرة. راجع الويكي قبل أي إجراء فعلي.</small></div></div></main></section>
 <section id="desk" hidden><div class="flex"><b>تجربة حرة • سجلات LAB مستقلة</b><button onclick="show('lab')">ارجع للمكالمة</button></div><iframe title="مساحة عمل الأدوات" id="sim"></iframe></section>
 <section id="guide" hidden><main><h1>الأدوات ودليل الشيفت</h1><p>اختار الأداة عشان تجرّبها على سجلات LAB. نموذج Ticket Maker موجود في معمل المكالمة.</p><div id="tools" class="grid"></div><h2 style="margin-top:24px">مراجعة سريعة</h2><div id="chapters"></div><details><summary>تشغيل تسجيلاتك بجانب المراجعة</summary><p>اختر ملفات AAC أو فيديو من جهازك. التشغيل محلي حسب دعم المتصفح للصيغة.</p><input id="pick" aria-label="التسجيلات المحلية" type="file" multiple accept="audio/*,video/*,.aac"><select id="playlist" aria-label="قائمة التسجيلات"></select><video id="player" controls playsinline></video></details><details><summary>عرض PDF خاص من جهازك</summary><p>اختار الملف ورقم الصفحة لو حابب. المعاينة داخل المتصفح.</p><input type="file" id="pdf-source" accept=".pdf,application/pdf" aria-label="ملف PDF"><label>رقم الصفحة <input type="number" id="pdf-page" min="1" value="1"></label><div class="flex" id="pdf-links" hidden><button type="button" id="open-pdf">عرض الصفحة</button><a id="pdf-external" target="_blank" rel="noopener">فتح في تبويب مستقل</a></div><iframe id="book" title="دليل المراجعة" hidden></iframe></details></main></section>
-<section id="calls" hidden><main><div class="hero"><div><i>CALL QUEUE</i><h1>طلبات العملاء</h1><p>جرّب الحل الأول، وافتح الشرح تحت كل طلب لما تحتاجه.</p></div><b id="score"></b></div><input type="search" placeholder="ابحث في الطلبات والحلول… مثل Survey أو LOS" id="filter" aria-label="بحث الطلبات"><h2>مكالمات بتنفيذ يدوي</h2><div class="grid" id="jobs"></div><h2 style="margin-top:24px">تدريبات إضافية بالاختيارات</h2><div class="grid" id="extras"></div></main></section>
+<section id="calls" hidden><main><div class="hero"><div><i>CALL QUEUE</i><h1>طلبات العملاء</h1><p>جرّب الحل الأول، وافتح الشرح تحت كل طلب لما تحتاجه.</p></div><b id="score"></b></div><input type="search" placeholder="ابحث في الطلبات والحلول… مثل Survey أو LOS" id="filter" aria-label="بحث الطلبات"><h2>مكالمات بتنفيذ يدوي</h2><div class="grid" id="jobs"></div>
+<section id="guide-requests" aria-labelledby="guide-requests-title">
+  <div class="flex request-title"><h2 id="guide-requests-title">تمارين طلبات العملاء من الدليل</h2><b id="request-score"></b></div>
+  <label for="request-group">الموضوع</label>
+  <select id="request-group"></select>
+  <div id="request-detail" class="panel" hidden></div>
+  <div id="request-list" class="grid"></div>
+</section><h2 style="margin-top:24px">تدريبات إضافية بالاختيارات</h2><div class="grid" id="extras"></div></main></section>
 </body>
 </html>

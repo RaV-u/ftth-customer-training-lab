@@ -7,6 +7,25 @@ window.FtthRegistry = (() => {
   const model = window.FtthModel;
   const evidence = window.FtthSources;
   const records = [
+    S("TREE-01", "BSS Tree", "ADF Action TT / SR Details", "bss-tree", "fieldBssTree", [
+      C("ADF Action TT", "Button", "TREE-01", "يظهر فرع ADF Action TT في التسجيل.", [], "TREE-01"),
+      C("Data and voice down", "Button", "TREE-01", "SR Copy يضم فرع Technical issue / FTTH.", [], "TREE-01"),
+      C("Wrong card and port", "Button", "TREE-01", "تظهر نتيجة مختلفة في SR Copy.", [], "TREE-01")
+    ]),
+    S("UH-01", "Unified Home", "Unified Home", "unified-home", "fieldUnifiedHome", [
+      C("Trouble Ticket", "Link", "LAB-ADF-01", "من بطاقة Trouble Ticket، يظهر نموذج الشكاوى في التسجيل.", [], "LAB-ADF-01")
+    ]),
+    S("LAB-ADF-01", "ADF", "Trouble Ticket · Complaint Search", "unified-home", "fieldAdfForm", [
+      C("Search", "Button", "LAB-ADF-01", "بعد إدخال كود المحافظة ورقم الخط في معمل المكالمة."),
+      C("Reset", "Button", "LAB-ADF-01", "يمسح بحث ADF غير المحفوظ في المحاكي."),
+      C("Create Complain", "Button", "LAB-ADF-01", "بعد البحث وفي حال عدم وجود شكوى مفتوحة في التدريب.")
+    ]),
+    S("BILL-02", "BSS", "Billing · Account List", "billing", "fieldBillingAccount", [
+      C("Account List", "Tab", "BILL-02"), C("Account Code", "Button", "BILL-03", "عند اختيار الحساب التدريبي.")
+    ]),
+    S("BILL-03", "BSS", "Billing · Resources and Transactions", "billing", "fieldBillingResources", [
+      ...["Balance Info", "Free Resource", "Recharge Log"].map(label => C(label, "Tab", "BILL-03"))
+    ]),
     S("C360-01", "Customer 360", "Subscriber Search", "customers", "cst", [
       C("Customer ID / Service / Account / ONT Serial", "Input", "C360-01"),
       C("Search", "Button", "C360-01", "تُفلتر السجلات التجريبية حسب القيمة المدخلة."),

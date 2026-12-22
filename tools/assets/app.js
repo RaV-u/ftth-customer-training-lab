@@ -745,6 +745,12 @@
       S.record("Reset CPE", "Mock reset #" + c.restarts);
       update("Reset CPE", "تم إجراء المحاكاة على سجل الجهاز.", "hdm", [["Restart count", c.restarts]]);
     },
+    fieldTreeOpen() { ctx.fieldTreeOpen = true; render(); },
+    fieldTreeIssue(value) {
+      if (!ctx.fieldTreeOpen || !V.fieldTreeIssues.includes(value)) return;
+      ctx.fieldTreeIssue = value;
+      render();
+    },
     billingTab(value) { ctx.billingTab = value; ctx.result = null; render(); },
     billing(value) {
       ctx.payment = null;

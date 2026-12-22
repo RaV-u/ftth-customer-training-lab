@@ -1,5 +1,12 @@
 # Changes
 
+## Field Guide continuation · 2026-12-22
+
+- Added 43 source-linked customer-request exercises, including the 42 call exercises from PDF pages 110–130 and Change ONT Location from Q157 on page 93.
+- Added subject filters, record-first decisions, feedback, PDF page shortcuts and local progress.
+- Added Unified Home → ADF complaint search and Reset, two visually verified BSS Tree classification outputs, and BSS Billing Account List, Balance Info and Recharge Log.
+- Separated the newer guide and video coverage from earlier source inventories in Source Coverage Dashboard.
+
 ## First standalone Training Lab
 
 - Added a customer request queue with 16 hands-on calls and 25 decision scenarios from the training material.
