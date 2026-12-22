@@ -159,6 +159,15 @@ window.FtthViews = (() => {
       "Top Applications": [["Streaming", c.quota > 0 ? "52% · mock" : "—"], ["Web", c.quota > 0 ? "31% · mock" : "—"], ["Other", c.quota > 0 ? "17% · mock" : "—"]]
     };
     let body = sections[group] ? facts(sections[group]) : "";
+    if (group === "Overview") {
+      // Organize the existing synthetic subscriber values without inventing usage
+      // totals, offer balances, or any additional workflow.
+      body = '<div class="overview-panels">' +
+        show("Account Information", facts([["Main Plan", c.plan], ["Account Number", c.account], ["Customer Segment", c.segment], ["Renewal Date", c.renewal]]), "overview-record") +
+        show("Port Status", facts([["Configured Speed", c.configured + " Mbps"], ["Attainable Speed", c.attainable + " Mbps"], ["Operational Speed", c.speed + " Mbps"], ["RX", c.rx === null ? "Unavailable" : c.rx + " dBm"], ["LOS", c.los], ["PON", c.pon]]), "overview-record") +
+        show("Consumption", '<div class="quota-value"><span>Remaining Quota</span><strong>' + text(c.quota) + ' <small>GB</small></strong></div>' + facts([["Service", c.service], ["Rate Plan", c.plan]]), "overview-record") +
+        '</div>';
+    }
     if (profilePracticeTabs.includes(group)) body = profilePractice(group, c, ctx);
     if (["OM", "BSS Order"].includes(group)) {
       body = table(["Order ID", "Service", "Current Activity", "Status"], S.data.orders.filter(item => item.customer === c.id).map(item =>
@@ -178,9 +187,9 @@ window.FtthViews = (() => {
     }
     if (group === "Consumption") body += actions(action("Check Details", "data-usage-details"));
     const source = profilePracticeTabs.includes(group) ? "fieldProfilePractice" : model.customerRecordTabs[group] || (group === "Consumption" ? "usage" : "cst");
-    return split(show(text(c.name), `<div class="label-row">${badge(c.status, tone(c.status))}${badge(c.tech)}${badge(c.service)}</div>${tabBar(tabs, group, "customer-tab")}${body}${ref(source)}`,
-      "profile-surface"), stack(show("Actions", actions(quiet("CST360", "cst"), quiet("BSS", "bss"), quiet("ASSIA", "assia"), quiet("HDM", "hdm"), quiet("OM Tool", "om"))),
-      show("Customer Records", actions(quiet("Service Request", "sr"), quiet("Trouble Ticket", "tts"), quiet("Billing", "billing")))));
+    return stack(show(text(c.name), `<div class="profile-identity"><div class="label-row">${badge(c.status, tone(c.status))}${badge(c.tech)}${badge(c.service)}</div>${facts([["Customer ID", c.id], ["Service Number", c.number], ["Account Number", c.account]])}</div>${tabBar(tabs, group, "customer-tab")}${body}${ref(source)}`,
+      "profile-surface"), '<div class="profile-actions">' + show("Actions", actions(quiet("CST360", "cst"), quiet("BSS", "bss"), quiet("ASSIA", "assia"), quiet("HDM", "hdm"), quiet("OM Tool", "om"))) +
+      show("Customer Records", actions(quiet("Service Request", "sr"), quiet("Trouble Ticket", "tts"), quiet("Billing", "billing"))) + '</div>');
   }
 
   function tabBar(values, current, attribute) {
@@ -684,6 +693,7 @@ window.FtthViews = (() => {
 
   function page(route, ctx) {
     return (route === "home" ? "" : `<header class="page-heading"><div><h1>${text(labels[route])}</h1>${descriptions[route] ? p(descriptions[route]) : ""}</div>${route === "workbench" ? action("Reset Demo Data", 'data-dialog="reset"') : ""}</header>`)
+      + (["cst", "assia", "hdm", "sr", "billing", "physical", "logical"].includes(route) ? '<div class="subscriber-strip" aria-label="Active customer">' + facts([["Customer ID", S.active().id], ["Service Number", S.active().number], ["Account Number", S.active().account], ["Technology", S.active().tech], ["Service Status", S.active().status]]) + '</div>' : "")
       + pages[route](ctx) + (route === "sources" ? "" : localBindings(window.FtthLocalSources?.entries() || [], route));
   }
 

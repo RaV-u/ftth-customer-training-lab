@@ -1,5 +1,12 @@
 # Changes
 
+## Compact subscriber console · 2026-12-22
+
+- Refined the independent plum/stone interface after examining the available CST360 screenshots (including source pages 4, 5, 7, 13, 21 and 30). Uses compact Arial/Tahoma controls, restrained plum accent, and a distinct training navigation.
+- Customer 360 Overview now groups existing account, port and remaining-quota values into adjacent record panels. Active customer context is shown in subscriber-specific tools; no new workflow, source claim, or storage change.
+- Re-runs acceptance on HTTP, file and extracted ZIP, with screenshots.
+
+
 ## Operations console visual refresh · 2026-12-22
 
 - Reworked training shell and tools into a compact, independent enterprise-style console: light navigation, slate-blue toolbar, bordered data panels, dense forms and tab strips, and a row-based request queue.

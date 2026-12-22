@@ -126,6 +126,7 @@ with sync_playwright() as runner:
     errors = []
     page.on("pageerror", lambda error: errors.append(error.stack or str(error)))
     page.goto(args.url)
+    expect(page.locator("body")).to_have_attribute("data-release", "operations-console-4")
     if args.channel == "msedge":
         user_agent = page.evaluate("navigator.userAgent")
         assert "Edg/" in user_agent, user_agent
@@ -150,6 +151,9 @@ with sync_playwright() as runner:
     frame.get_by_role("button", name="مينا ميخائيل LAB-009", exact=True).click()
     expects_customer = frame.get_by_role("heading", name="مينا ميخائيل", exact=True)
     expect(expects_customer).to_be_visible()
+    expect(frame.locator(".profile-identity")).to_contain_text("ACC-009")
+    expect(frame.locator(".overview-panels .quota-value strong")).to_contain_text("92")
+    expect(frame.locator(".overview-panels")).to_contain_text("68 Mbps")
     click(frame.locator("#workspace"), "Consumption")
     click(frame.locator("#workspace"), "Check Details")
     expect(frame.get_by_role("dialog")).to_contain_text("LAB-009")
@@ -164,6 +168,7 @@ with sync_playwright() as runner:
     click(frame.get_by_role("dialog"), "Close dialog")
     print("Customer Lookup, Customer 360 consumption and OM order search", flush=True)
     frame.locator("#navigation").get_by_role("link", name="CST360", exact=True).click()
+    expect(frame.locator(".subscriber-strip")).to_contain_text("DSL-009")
     click(frame, "NST")
     click(frame, "Query AAA Session")
     expect(frame.locator("#workspace")).to_contain_text("Framed IP address")

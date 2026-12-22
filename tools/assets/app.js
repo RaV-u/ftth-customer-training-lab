@@ -59,6 +59,7 @@
   });
 
   function render(focus = false) {
+    root.dataset.route = route;
     root.innerHTML = (!S.storageAvailable ? V.note("التخزين المحلي مش متاح في الجلسة دي. التغييرات هتفضل لحد ما تقفل الصفحة.", "warn") : "") + V.page(route, ctx);
     const navigation = choice("#navigation");
     if (prevRoute !== route || !navigation.children.length) {
