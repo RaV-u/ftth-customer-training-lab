@@ -6,6 +6,8 @@ from playwright.sync_api import expect, sync_playwright
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--browser-executable")
+parser.add_argument("--channel", choices=["msedge", "chromium"])
+parser.add_argument("--screenshot", type=Path)
 parser.add_argument("--url", default=(Path(__file__).resolve().parents[1] / "index.html").as_uri())
 args = parser.parse_args()
 
@@ -118,12 +120,16 @@ def perform_call(page, index, row):
 
 
 with sync_playwright() as runner:
-    browser = runner.chromium.launch(executable_path=args.browser_executable)
+    browser = runner.chromium.launch(executable_path=args.browser_executable, channel=args.channel)
     page = browser.new_page()
     page.set_default_timeout(4500)
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto(args.url)
+    if args.channel == "msedge":
+        user_agent = page.evaluate("navigator.userAgent")
+        assert "Edg/" in user_agent, user_agent
+        print("Microsoft Edge:", browser.version, flush=True)
     cases, tools, _, scenarios = page.evaluate("window.FieldLab")
     assert len(cases) == 16 and len(scenarios) == 25
     for index, row in enumerate(cases):
@@ -227,5 +233,7 @@ with sync_playwright() as runner:
     page.set_viewport_size({"width": 390, "height": 844})
     assert page.locator("body").evaluate("(body) => body.scrollWidth") == 390
     assert not errors, errors
+    if args.screenshot:
+        page.screenshot(path=args.screenshot, full_page=True)
     browser.close()
     print("Verified:", args.url)
