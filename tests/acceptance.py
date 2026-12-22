@@ -302,7 +302,23 @@ with sync_playwright() as runner:
     click(page.locator("#ops"), "Reset")
     expect(page.locator("#ops").get_by_label("City Code")).to_have_value("")
     print("Unified Home → ADF & reset; Billing Account List → Balance Info and Recharge Log", flush=True)
+    # Visual regression smoke checks: desktop console screens and mobile queue.
+    page.set_viewport_size({"width": 1440, "height": 900})
+    click(page, "الأدوات الحرة")
+    for title, key in (("Customer 360", "customer360"), ("CST360", "cst360"),
+                       ("BSS", "bss"), ("TTS", "tts"), ("OM Tool", "om")):
+        frame.locator("#navigation").get_by_role("link", name=title, exact=True).click()
+        expect(frame.locator("#workspace").get_by_role("heading", name=title, exact=True).first).to_be_visible()
+        assert frame.locator("html").evaluate("(el) => el.scrollWidth <= el.clientWidth + 1"), title
+        if args.screenshot:
+            page.screenshot(path=args.screenshot.with_name(args.screenshot.stem + "-" + key + ".png"))
     click(page, "طلبات العملاء")
+    page.locator("#filter").fill("")
+    page.get_by_label("الموضوع", exact=True).select_option("")
+    assert page.locator("body").evaluate("(body) => body.scrollWidth") <= 1440
+    if args.screenshot:
+        page.screenshot(path=args.screenshot.with_name(args.screenshot.stem + "-requests-desktop.png"))
+    print("Desktop console: Customer 360, CST360, BSS, TTS, OM and request queue rendered without page-level horizontal overflow", flush=True)
     page.set_viewport_size({"width": 390, "height": 844})
     assert page.locator("body").evaluate("(body) => body.scrollWidth") == 390
     assert not errors, errors

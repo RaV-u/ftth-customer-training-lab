@@ -1,5 +1,12 @@
 # Changes
 
+## Operations console visual refresh · 2026-12-22
+
+- Reworked training shell and tools into a compact, independent enterprise-style console: light navigation, slate-blue toolbar, bordered data panels, dense forms and tab strips, and a row-based request queue.
+- Kept all existing controls, route logic, local storage keys, synthetic records, and 84 exercises unchanged.
+- No reproduction of original vendor branding or screenshots.
+
+
 ## Field Guide continuation · 2026-12-22
 
 - Added 43 source-linked customer-request exercises, including the 42 call exercises from PDF pages 110–130 and Change ONT Location from Q157 on page 93.
